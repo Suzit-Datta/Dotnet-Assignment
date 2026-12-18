@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="CampusCafe.BLL/CampusCafe.BLL.csproj" />
+  <Project Path="CampusCafe.csproj" />
+  <Project Path="CampusCafe.DAL/CampusCafe.DAL.csproj" />
+</Solution>

@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.1" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="11">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <!-- BLL and DAL are separate projects in subfolders; don't compile their files here -->
+  <ItemGroup>
+    <Compile Remove="CampusCafe.BLL\**;CampusCafe.DAL\**" />
+    <Content Remove="CampusCafe.BLL\**;CampusCafe.DAL\**" />
+    <EmbeddedResource Remove="CampusCafe.BLL\**;CampusCafe.DAL\**" />
+    <None Remove="CampusCafe.BLL\**;CampusCafe.DAL\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="CampusCafe.BLL\CampusCafe.BLL.csproj" />
+    <ProjectReference Include="CampusCafe.DAL\CampusCafe.DAL.csproj" />
+  </ItemGroup>
+
+</Project>

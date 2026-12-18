@@ -1,0 +1,11 @@
+@CampusCafe_HostAddress = http://localhost:5271
+
+GET {{CampusCafe_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{CampusCafe_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
