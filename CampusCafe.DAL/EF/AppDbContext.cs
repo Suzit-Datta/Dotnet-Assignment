@@ -11,6 +11,6 @@ namespace CampusCafe.DAL.EF
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
         {
         }
-        public DbSet<Cafe> Users { get; set; }
+        public DbSet<Cafe> Cafes { get; set; }
     }
 }

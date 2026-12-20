@@ -13,14 +13,14 @@ namespace CampusCafe.BLL.Services
         {
             _repo = repo;
         }
-        public async Task<IEnumerable<Cafe>> GetUsers()
+        public async Task<IEnumerable<Cafe>> GetCafes()
         {
-            return await _repo.GetUsers();
+            return await _repo.GetCafes();
         }
 
-        public async Task CreateUser(Cafe user)
+        public async Task CreateCafe(Cafe user)
         {
-            await _repo.CreateUser(user);
+            await _repo.CreateCafe(user);
         }
 
     }

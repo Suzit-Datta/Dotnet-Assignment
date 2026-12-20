@@ -7,9 +7,9 @@ namespace CampusCafe.DAL.Repositories
 {
     public interface ICafeRepository
     {
-        Task<IEnumerable<Cafe>> GetUsers();
+        Task<IEnumerable<Cafe>> GetCafes();
 
-        Task CreateUser(Cafe user);
+        Task CreateCafe(Cafe cafe);
 
     }
 }

@@ -14,15 +14,15 @@ namespace CampusCafe.DAL.Repositories
         {
             _context = context;
         }
-        public async Task CreateUser(Cafe cafe)
+        public async Task CreateCafe(Cafe cafe)
         {
-            await _context.Users.AddAsync(cafe);
+            await _context.Cafes.AddAsync(cafe);
             await _context.SaveChangesAsync();
         }
 
-        public async Task<IEnumerable<Cafe>> GetUsers()
+        public async Task<IEnumerable<Cafe>> GetCafes()
         {
-            return await _context.Users.ToListAsync();
+            return await _context.Cafes.ToListAsync();
         }
 
     }

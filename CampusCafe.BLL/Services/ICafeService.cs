@@ -7,7 +7,7 @@ namespace CampusCafe.BLL.Services
 {
     public interface ICafeService
     {
-        Task<IEnumerable<Cafe>> GetUsers();
-        Task CreateUser(Cafe user);
+        Task<IEnumerable<Cafe>> GetCafes();
+        Task CreateCafe(Cafe cafe);
     }
 }
