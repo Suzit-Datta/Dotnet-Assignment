@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261220152059_UpdateCafe";
+    public override string LastMigrationId => "20261220160223_UpdateCafeProperties";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -29,27 +29,27 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("CampusCafe.DAL.Models.Cafe", b =>
             {
-                b.Property<Guid>("id")
+                b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
                     .HasColumnType("uniqueidentifier");
 
-                b.Property<bool>("IsApproved")
-                    .HasColumnType("bit");
-
-                b.Property<string>("cafeName")
+                b.Property<string>("CafeName")
                     .IsRequired()
                     .HasMaxLength(25)
                     .HasColumnType("nvarchar(25)");
 
-                b.Property<string>("email")
+                b.Property<string>("Email")
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
-                b.Property<string>("passwordHash")
+                b.Property<bool>("IsApproved")
+                    .HasColumnType("bit");
+
+                b.Property<string>("PasswordHash")
                     .IsRequired()
                     .HasColumnType("nvarchar(max)");
 
-                b.HasKey("id");
+                b.HasKey("Id");
 
                 b.ToTable("cafes");
             });
