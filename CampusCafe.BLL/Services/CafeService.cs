@@ -55,6 +55,7 @@ namespace CampusCafe.BLL.Services
 
             existingCafe.CafeName = updatedCafe.CafeName;
             existingCafe.Email = updatedCafe.Email;
+            existingCafe.PasswordHash = updatedCafe.PasswordHash;
             existingCafe.IsApproved = updatedCafe.IsApproved;
 
             await _cafeRepository.UpdateCafe(existingCafe);

@@ -14,6 +14,8 @@ namespace CampusCafe.BLL
         {
             services.AddDataAccess(connectionString);   // BLL wires up the DAL
             services.AddScoped<ICafeService, CafeService>();
+            services.AddScoped<ICustomerService, CustomerService>();
+            services.AddScoped<IAdminService, AdminService>();
             return services;
         }
     }
