@@ -13,7 +13,7 @@ namespace CampusCafe.BLL
         public static IServiceCollection AddBusinessLogic(this IServiceCollection services, string connectionString)
         {
             services.AddDataAccess(connectionString);   // BLL wires up the DAL
-            services.AddScoped<ICafeService, UserService>();
+            services.AddScoped<ICafeService, CafeService>();
             return services;
         }
     }

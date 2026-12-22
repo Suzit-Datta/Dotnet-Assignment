@@ -12,5 +12,6 @@ namespace CampusCafe.DAL.EF
         {
         }
         public DbSet<Cafe> Cafes { get; set; }
+        public DbSet<Customer> Customers { get; set; }
     }
 }

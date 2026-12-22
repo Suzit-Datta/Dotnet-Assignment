@@ -27,4 +27,8 @@
     <ProjectReference Include="CampusCafe.DAL\CampusCafe.DAL.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Mapper\" />
+  </ItemGroup>
+
 </Project>

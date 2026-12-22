@@ -15,6 +15,7 @@ namespace CampusCafe.DAL
         {
             services.AddDbContext<AppDbContext>(o => o.UseSqlServer(connectionString));
             services.AddScoped<ICafeRepository, CafeRepository>();
+            services.AddScoped<ICustomerRepository, CustomerRepository>();
             return services;
         }
     }
