@@ -76,7 +76,6 @@ namespace CampusCafe.BLL.Auth
                         return failed;
                     }
 
-                    // Checked after the password, so only the owner learns the approval state
                     return cafe.IsApproved
                         ? new LoginResult(LoginStatus.Success, cafe.Id, cafe.CafeName, cafe.Email, role)
                         : new LoginResult(LoginStatus.CafeNotApproved);

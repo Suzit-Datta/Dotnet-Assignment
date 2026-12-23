@@ -1,6 +1,7 @@
 using System.Text;
 using CampusCafe.BLL;
 using CampusCafe.BLL.Auth;
+using CampusCafe.Mapper;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 
@@ -12,6 +13,7 @@ builder.Services.AddControllers();
 builder.Services.AddBusinessLogic(builder.Configuration.GetConnectionString("DefaultConnection")!);
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+builder.Services.AddAutoMapper(cfg => { }, typeof(Mapping));
 
 // JWT authentication. Jwt:Key is a secret: set it with "dotnet user-secrets", never in appsettings.json
 var jwtKey = builder.Configuration["Jwt:Key"];

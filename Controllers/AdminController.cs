@@ -1,3 +1,4 @@
+using AutoMapper;
 using CampusCafe.BLL.Services;
 using CampusCafe.DTOs.Cafe;
 using Microsoft.AspNetCore.Authorization;
@@ -11,22 +12,19 @@ namespace CampusCafe.Controllers
     public class AdminController : ControllerBase
     {
         private readonly ICafeService _cafeService;
-        public AdminController(ICafeService cafeService)
+        private readonly IMapper _mapper;
+        public AdminController(ICafeService cafeService, IMapper mapper)
         {
             _cafeService = cafeService;
+            _mapper = mapper;
         }
 
         [HttpGet("cafes/pending")]
         public async Task<IActionResult> GetPendingCafes()
         {
             var cafes = await _cafeService.GetCafes();
-            return Ok(cafes.Where(c => !c.IsApproved).Select(c => new CafeResponseDto
-            {
-                Id = c.Id,
-                CafeName = c.CafeName,
-                Email = c.Email,
-                IsApproved = c.IsApproved
-            }));
+            var pendingCafes = cafes.Where(c => !c.IsApproved);
+            return Ok(_mapper.Map<List<CafeResponseDto>>(pendingCafes));
         }
 
         [HttpPut("cafes/{id:guid}/approve")]

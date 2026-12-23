@@ -8,7 +8,6 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace CampusCafe.Controllers
 {
-    // Each user updates only their own account: the ID comes from the token, never from the request
     [ApiController]
     [Route("api/account")]
     public class AccountController : ControllerBase
