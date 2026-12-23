@@ -23,6 +23,26 @@ namespace CampusCafe.DAL.Repositories
                 .FirstOrDefaultAsync(o => o.Id == id);
         }
 
+        public async Task<List<Order>> GetOrdersByCustomerId(Guid customerId)
+        {
+            return await _context.Orders
+                .Include(o => o.OrderItems)
+                .ThenInclude(i => i.FoodItem)
+                .Where(o => o.CustomerId == customerId)
+                .OrderByDescending(o => o.CreatedAt)
+                .ToListAsync();
+        }
+
+        public async Task<List<Order>> GetOrdersByCafeId(Guid cafeId)
+        {
+            return await _context.Orders
+                .Include(o => o.OrderItems)
+                .ThenInclude(i => i.FoodItem)
+                .Where(o => o.CafeId == cafeId)
+                .OrderByDescending(o => o.CreatedAt)
+                .ToListAsync();
+        }
+
         // The order is already tracked, so only its changed fields are saved
         public async Task UpdateOrder(Order order)
         {
