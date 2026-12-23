@@ -17,6 +17,7 @@ namespace CampusCafe.DAL
             services.AddScoped<ICafeRepository, CafeRepository>();
             services.AddScoped<ICustomerRepository, CustomerRepository>();
             services.AddScoped<IAdminRepository, AdminRepository>();
+            services.AddScoped<IFoodItemRepository, FoodItemRepository>();
             return services;
         }
     }
