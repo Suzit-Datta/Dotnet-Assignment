@@ -18,6 +18,10 @@ namespace CampusCafe.BLL
             services.AddScoped<IAdminService, AdminService>();
             services.AddScoped<IFoodItemService, FoodItemService>();
             services.AddScoped<IOrderService, OrderService>();
+            services.AddScoped<IOrderItemService, OrderItemService>();
+            services.AddScoped<ICartItemService, CartItemService>();
+            services.AddScoped<ICartService, CartService>();
+            services.AddScoped<IProfileService, ProfileService>();
             return services;
         }
     }
