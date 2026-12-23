@@ -26,6 +26,11 @@ namespace CampusCafe.BLL.Services
             return await _repository.GetAllFoodItems();
         }
 
+        public async Task<List<FoodItem>> GetFoodItemsByCafeId(Guid cafeId)
+        {
+            return await _repository.GetFoodItemsByCafeId(cafeId);
+        }
+
         // cafeId should come from the logged-in cafe, not from the request body
         public async Task<FoodItem> CreateFoodItem(Guid cafeId, FoodItem foodItem)
         {

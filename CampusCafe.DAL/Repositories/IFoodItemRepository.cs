@@ -9,6 +9,7 @@ namespace CampusCafe.DAL.Repositories
     {
         Task<FoodItem?> GetFoodItemById(Guid id);
         Task<List<FoodItem>> GetAllFoodItems();
+        Task<List<FoodItem>> GetFoodItemsByCafeId(Guid cafeId);
         Task CreateFoodItem(FoodItem foodItem);
         Task UpdateFoodItem(FoodItem foodItem);
         Task DeleteFoodItem(FoodItem foodItem);

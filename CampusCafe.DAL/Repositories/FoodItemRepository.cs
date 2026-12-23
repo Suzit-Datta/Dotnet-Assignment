@@ -25,6 +25,11 @@ namespace CampusCafe.DAL.Repositories
             return await _context.FoodItems.ToListAsync();
         }
 
+        public async Task<List<FoodItem>> GetFoodItemsByCafeId(Guid cafeId)
+        {
+            return await _context.FoodItems.Where(f => f.CafeId == cafeId).ToListAsync();
+        }
+
         public async Task CreateFoodItem(FoodItem foodItem)
         {
             await _context.FoodItems.AddAsync(foodItem);
