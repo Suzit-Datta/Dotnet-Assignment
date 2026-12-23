@@ -9,5 +9,6 @@ namespace CampusCafe.BLL.Services
     {
         Task<Order?> GetOrderById(Guid id);
         Task<Order> CreateOrder(Guid customerId, Guid cafeId, List<OrderItem> items);
+        Task<Order?> UpdateOrderStatus(Guid id, string status);
     }
 }

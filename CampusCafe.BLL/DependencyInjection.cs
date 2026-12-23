@@ -1,4 +1,5 @@
-﻿using CampusCafe.BLL.Services;
+﻿using CampusCafe.BLL.Auth;
+using CampusCafe.BLL.Services;
 using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Collections.Generic;
@@ -22,6 +23,8 @@ namespace CampusCafe.BLL
             services.AddScoped<ICartItemService, CartItemService>();
             services.AddScoped<ICartService, CartService>();
             services.AddScoped<IProfileService, ProfileService>();
+            services.AddScoped<IAuthService, AuthService>();
+            services.AddSingleton<IJwtTokenService, JwtTokenService>();
             return services;
         }
     }

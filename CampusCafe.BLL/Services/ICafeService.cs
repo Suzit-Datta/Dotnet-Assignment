@@ -12,5 +12,6 @@ namespace CampusCafe.BLL.Services
         Task<Cafe?> GetCafeByEmail(string email);
         Task<Cafe> CreateCafe(Cafe cafe);
         Task<Cafe?> UpdateCafe(Guid id, Cafe updatedCafe);
+        Task<bool> ApproveCafe(Guid id);
     }
 }

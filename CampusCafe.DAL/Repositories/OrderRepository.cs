@@ -19,7 +19,14 @@ namespace CampusCafe.DAL.Repositories
         {
             return await _context.Orders
                 .Include(o => o.OrderItems)
+                .ThenInclude(i => i.FoodItem)
                 .FirstOrDefaultAsync(o => o.Id == id);
+        }
+
+        // The order is already tracked, so only its changed fields are saved
+        public async Task UpdateOrder(Order order)
+        {
+            await _context.SaveChangesAsync();
         }
 
         public async Task CreateOrder(Order order)

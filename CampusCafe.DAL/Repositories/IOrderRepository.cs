@@ -9,5 +9,6 @@ namespace CampusCafe.DAL.Repositories
     {
         Task<Order?> GetOrderById(Guid id);
         Task CreateOrder(Order order);
+        Task UpdateOrder(Order order);
     }
 }

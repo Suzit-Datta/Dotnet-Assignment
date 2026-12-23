@@ -21,6 +21,19 @@ namespace CampusCafe.BLL.Services
             return await _repository.GetOrderById(id);
         }
 
+        public async Task<Order?> UpdateOrderStatus(Guid id, string status)
+        {
+            var existingOrder = await _repository.GetOrderById(id);
+            if (existingOrder is null)
+            {
+                return null;
+            }
+
+            existingOrder.Status = status;
+            await _repository.UpdateOrder(existingOrder);
+            return existingOrder;
+        }
+
         public async Task<Order> CreateOrder(Guid customerId, Guid cafeId, List<OrderItem> items)
         {
             if (items.Count == 0)

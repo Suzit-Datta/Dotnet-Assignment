@@ -45,6 +45,19 @@ namespace CampusCafe.BLL.Services
             return cafe;
         }
 
+        public async Task<bool> ApproveCafe(Guid id)
+        {
+            var cafe = await _cafeRepository.GetCafeById(id);
+            if (cafe is null)
+            {
+                return false;
+            }
+
+            cafe.IsApproved = true;
+            await _cafeRepository.UpdateCafe(cafe);
+            return true;
+        }
+
         public async Task<Cafe?> UpdateCafe(Guid id, Cafe updatedCafe)
         {
             var existingCafe = await _cafeRepository.GetCafeById(id);
@@ -53,10 +66,15 @@ namespace CampusCafe.BLL.Services
                 return null;
             }
 
+            var cafeWithEmail = await _cafeRepository.GetCafeByEmail(updatedCafe.Email);
+            if (cafeWithEmail is not null && cafeWithEmail.Id != id)
+            {
+                throw new InvalidOperationException("A cafe with this email already exists.");
+            }
+
             existingCafe.CafeName = updatedCafe.CafeName;
             existingCafe.Email = updatedCafe.Email;
             existingCafe.PasswordHash = updatedCafe.PasswordHash;
-            existingCafe.IsApproved = updatedCafe.IsApproved;
 
             await _cafeRepository.UpdateCafe(existingCafe);
             return existingCafe;
