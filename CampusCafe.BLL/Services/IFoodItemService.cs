@@ -9,7 +9,7 @@ namespace CampusCafe.BLL.Services
     {
         Task<FoodItem?> GetFoodItemById(Guid id);
         Task<List<FoodItem>> GetAllFoodItems();
-        Task<FoodItem> CreateFoodItem(FoodItem foodItem);
+        Task<FoodItem> CreateFoodItem(Guid cafeId, FoodItem foodItem);
         Task<FoodItem?> UpdateFoodItem(Guid id, FoodItem foodItem);
         Task<bool> DeleteFoodItem(Guid id);
     }

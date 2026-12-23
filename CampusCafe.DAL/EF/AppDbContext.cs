@@ -18,6 +18,8 @@ namespace CampusCafe.DAL.EF
         public DbSet<Profile> Profiles { get; set; }
         public DbSet<Cart> Carts { get; set; }
         public DbSet<CartItem> CartItems { get; set; }
+        public DbSet<Order> Orders { get; set; }
+        public DbSet<OrderItem> OrderItems { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -60,10 +62,42 @@ namespace CampusCafe.DAL.EF
                 .HasForeignKey(i => i.FoodItemId)
                 .OnDelete(DeleteBehavior.Cascade);
 
+            // Each cafe has its own menu
+            modelBuilder.Entity<FoodItem>()
+                .HasOne(f => f.Cafe)
+                .WithMany(c => c.FoodItems)
+                .HasForeignKey(f => f.CafeId)
+                .OnDelete(DeleteBehavior.Cascade);
+
             // A food item appears once per cart; change Quantity to add more
             modelBuilder.Entity<CartItem>()
                 .HasIndex(i => new { i.CartId, i.FoodItemId })
                 .IsUnique();
+
+            // Restrict: order history must survive, so these can't be deleted while orders use them
+            modelBuilder.Entity<Order>()
+                .HasOne(o => o.Customer)
+                .WithMany(c => c.Orders)
+                .HasForeignKey(o => o.CustomerId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Order>()
+                .HasOne(o => o.Cafe)
+                .WithMany(c => c.Orders)
+                .HasForeignKey(o => o.CafeId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<OrderItem>()
+                .HasOne(i => i.FoodItem)
+                .WithMany()
+                .HasForeignKey(i => i.FoodItemId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Order>()
+                .HasMany(o => o.OrderItems)
+                .WithOne(i => i.Order)
+                .HasForeignKey(i => i.OrderId)
+                .OnDelete(DeleteBehavior.Cascade);
         }
     }
 }

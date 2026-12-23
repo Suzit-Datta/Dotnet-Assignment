@@ -9,9 +9,11 @@ namespace CampusCafe.BLL.Services
     public class FoodItemService : IFoodItemService
     {
         private readonly IFoodItemRepository _repository;
-        public FoodItemService(IFoodItemRepository repository)
+        private readonly ICafeRepository _cafeRepository;
+        public FoodItemService(IFoodItemRepository repository, ICafeRepository cafeRepository)
         {
             _repository = repository;
+            _cafeRepository = cafeRepository;
         }
 
         public async Task<FoodItem?> GetFoodItemById(Guid id)
@@ -24,9 +26,17 @@ namespace CampusCafe.BLL.Services
             return await _repository.GetAllFoodItems();
         }
 
-        public async Task<FoodItem> CreateFoodItem(FoodItem foodItem)
+        // cafeId should come from the logged-in cafe, not from the request body
+        public async Task<FoodItem> CreateFoodItem(Guid cafeId, FoodItem foodItem)
         {
+            var cafe = await _cafeRepository.GetCafeById(cafeId);
+            if (cafe is null)
+            {
+                throw new InvalidOperationException("Cafe not found.");
+            }
+
             foodItem.Id = Guid.NewGuid();
+            foodItem.CafeId = cafeId;
             foodItem.IsApproved = false;
             await _repository.CreateFoodItem(foodItem);
             return foodItem;

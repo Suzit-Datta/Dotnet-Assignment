@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261223120435_AddCartAndCartItem";
+    public override string LastMigrationId => "20261223122232_AddOrderAndOrderItem";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -156,6 +156,9 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .ValueGeneratedOnAdd()
                     .HasColumnType("uniqueidentifier");
 
+                b.Property<Guid>("CafeId")
+                    .HasColumnType("uniqueidentifier");
+
                 b.Property<string>("Description")
                     .HasMaxLength(500)
                     .HasColumnType("nvarchar(500)");
@@ -173,7 +176,68 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("Id");
 
+                b.HasIndex("CafeId");
+
                 b.ToTable("fooditems");
+            });
+
+        modelBuilder.Entity("CampusCafe.DAL.Models.Order", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<Guid>("CafeId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<DateTime>("CreatedAt")
+                    .HasColumnType("datetime2");
+
+                b.Property<Guid>("CustomerId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<string>("Status")
+                    .IsRequired()
+                    .HasMaxLength(30)
+                    .HasColumnType("nvarchar(30)");
+
+                b.Property<decimal>("TotalAmount")
+                    .HasColumnType("decimal(10,2)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("CafeId");
+
+                b.HasIndex("CustomerId");
+
+                b.ToTable("orders");
+            });
+
+        modelBuilder.Entity("CampusCafe.DAL.Models.OrderItem", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<Guid>("FoodItemId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<Guid>("OrderId")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<int>("Quantity")
+                    .HasColumnType("int");
+
+                b.Property<decimal>("UnitPrice")
+                    .HasColumnType("decimal(10,2)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("FoodItemId");
+
+                b.HasIndex("OrderId");
+
+                b.ToTable("orderitems");
             });
 
         modelBuilder.Entity("CampusCafe.DAL.Models.Profile", b =>
@@ -246,6 +310,55 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Navigation("FoodItem");
             });
 
+        modelBuilder.Entity("CampusCafe.DAL.Models.FoodItem", b =>
+            {
+                b.HasOne("CampusCafe.DAL.Models.Cafe", "Cafe")
+                    .WithMany("FoodItems")
+                    .HasForeignKey("CafeId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Cafe");
+            });
+
+        modelBuilder.Entity("CampusCafe.DAL.Models.Order", b =>
+            {
+                b.HasOne("CampusCafe.DAL.Models.Cafe", "Cafe")
+                    .WithMany("Orders")
+                    .HasForeignKey("CafeId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.HasOne("CampusCafe.DAL.Models.Customer", "Customer")
+                    .WithMany("Orders")
+                    .HasForeignKey("CustomerId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.Navigation("Cafe");
+
+                b.Navigation("Customer");
+            });
+
+        modelBuilder.Entity("CampusCafe.DAL.Models.OrderItem", b =>
+            {
+                b.HasOne("CampusCafe.DAL.Models.FoodItem", "FoodItem")
+                    .WithMany()
+                    .HasForeignKey("FoodItemId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.HasOne("CampusCafe.DAL.Models.Order", "Order")
+                    .WithMany("OrderItems")
+                    .HasForeignKey("OrderId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("FoodItem");
+
+                b.Navigation("Order");
+            });
+
         modelBuilder.Entity("CampusCafe.DAL.Models.Profile", b =>
             {
                 b.HasOne("CampusCafe.DAL.Models.Admin", "Admin")
@@ -277,6 +390,10 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("CampusCafe.DAL.Models.Cafe", b =>
             {
+                b.Navigation("FoodItems");
+
+                b.Navigation("Orders");
+
                 b.Navigation("Profile");
             });
 
@@ -289,7 +406,14 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
             {
                 b.Navigation("Cart");
 
+                b.Navigation("Orders");
+
                 b.Navigation("Profile");
+            });
+
+        modelBuilder.Entity("CampusCafe.DAL.Models.Order", b =>
+            {
+                b.Navigation("OrderItems");
             });
 #pragma warning restore 612, 618
     }

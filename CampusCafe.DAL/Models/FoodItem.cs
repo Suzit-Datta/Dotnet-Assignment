@@ -24,5 +24,11 @@ namespace CampusCafe.DAL.Models
         public string? Description { get; set; }
         public bool IsApproved { get; set; } = false;
 
+        [Required]
+        public Guid CafeId { get; set; }
+
+        [ForeignKey(nameof(CafeId))]
+        public Cafe Cafe { get; set; } = null!;
+
     }
 }

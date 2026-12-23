@@ -26,5 +26,9 @@ namespace CampusCafe.DAL.Models
         public bool IsApproved { get; set; } = false;
 
         public Profile? Profile { get; set; }
+
+        public ICollection<Order> Orders { get; set; } = new List<Order>();
+
+        public ICollection<FoodItem> FoodItems { get; set; } = new List<FoodItem>();
     }
 }
