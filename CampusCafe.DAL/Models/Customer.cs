@@ -28,5 +28,9 @@ namespace CampusCafe.DAL.Models
         [MaxLength(10, ErrorMessage = "Id number is too lerge")]
         public required string StudentId { get; set; }
 
+        public Profile? Profile { get; set; }
+
+        public Cart? Cart { get; set; }
+
     }
 }

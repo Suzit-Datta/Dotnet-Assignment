@@ -24,5 +24,7 @@ namespace CampusCafe.DAL.Models
         public required string PasswordHash { get; set; }
 
         public bool IsApproved { get; set; } = false;
+
+        public Profile? Profile { get; set; }
     }
 }
