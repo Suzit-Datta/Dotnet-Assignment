@@ -74,13 +74,11 @@ namespace CampusCafe.Controllers
         {
             var order = await _orderService.GetOrderById(orderId);
 
-            // A cafe can only change orders placed with it
             if (order is null || order.CafeId != CurrentUserId)
             {
                 return NotFound(new { message = "Order not found." });
             }
 
-            // A finished order stays finished
             if (order.Status is "Completed" or "Cancelled")
             {
                 return Conflict(new { message = $"An order that is {order.Status} can't be changed." });
